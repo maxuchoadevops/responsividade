@@ -1,0 +1,162 @@
+
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121214;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    color: #e1e1e6;
+}
+
+/* Container do Simulador */
+.simulator-card {
+    background-color: #202024;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #323238;
+}
+
+/* Header do Simulador */
+.sim-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #323238;
+    padding-bottom: 15px;
+}
+
+.status-group span {
+    display: block;
+    font-size: 0.8rem;
+    color: #8d8d99;
+    text-transform: uppercase;
+}
+
+.status-group strong {
+    color: #00b37e;
+    /* Verde para destacar a regra ativa */
+}
+
+/* Área de Visualização (A "Tela" dentro da página) */
+.preview-area {
+    background-color: #121214;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Elementos da "Loja" */
+.shop-banner {
+    background-color: #a1c2f7;
+    color: #121214;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.product-grid {
+    display: grid;
+    gap: 15px;
+    /* Padrão Mobile: 1 coluna */
+    grid-template-columns: 1fr;
+}
+
+.product-card {
+    background-color: #29292e;
+    height: 120px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #323238;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    background-color: #323238;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+/* --- MEDIA QUERIES (O Coração do Responsivo) --- */
+
+/* Tablet: de 481px até 768px */
+@media (min-width: 481px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #current-rule::after {
+        content: "@media (min-width: 481px)";
+    }
+
+    #device-type::after {
+        content: "Tablet";
+    }
+}
+
+/* Desktop: acima de 769px */
+@media (min-width: 769px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #current-rule::after {
+        content: "@media (min-width: 769px)";
+    }
+
+    #device-type::after {
+        content: "Desktop";
+    }
+}
+
+/* Mobile (ajuste visual apenas para o label) */
+@media (max-width: 480px) {
+    #current-rule::after {
+        content: "Padrão (Mobile)";
+    }
+
+    #device-type::after {
+        content: "Smartphone";
+    }
+}
+
+/* Footer do Simulador */
+.sim-controls {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #8d8d99;
+}
+
+input[type="range"] {
+    flex-grow: 1;
+    accent-color: #00b37e;
+}
+

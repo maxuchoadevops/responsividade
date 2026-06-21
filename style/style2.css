@@ -1,0 +1,25 @@
+body {
+    font-family: Arial;
+    background: #eee;
+    padding: 30px;
+}
+
+.blog {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+article {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+@media(max-width:768px) {
+
+    .blog {
+        grid-template-columns: 1fr;
+    }
+
+}
